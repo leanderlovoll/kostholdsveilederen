@@ -1,0 +1,1723 @@
+:root {
+    --bg-primary: #000000;
+    --bg-secondary: #0a0a0a;
+    --bg-card: rgba(28, 28, 30, 0.8);
+    --bg-card-solid: #1c1c1e;
+    --text-primary: #ffffff;
+    --text-secondary: #86868b;
+    --text-tertiary: #48484a;
+    --accent: #0071e3;
+    --accent-muscle: #30d158;
+    --accent-weight: #ff375f;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-radius: 20px;
+    --border-radius-sm: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.app-container {
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 60px 24px 24px;
+    background: linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+    position: relative;
+    overflow: hidden;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0, 113, 227, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.header h1 {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+    background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.undertittel {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* Tab Navigation */
+.tab-navigasjon {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    background: rgba(28, 28, 30, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 4px;
+    max-width: 480px;
+    margin: 0 auto;
+    border: 1px solid var(--border-color);
+}
+
+.tab-knapp {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 8px;
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: var(--text-secondary);
+}
+
+.tab-knapp:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-knapp.aktiv {
+    background: rgba(0, 113, 227, 0.2);
+    color: var(--accent);
+}
+
+.tab-ikon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.tab-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* Views */
+.visning {
+    display: none;
+}
+
+.visning.aktiv {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Main Content */
+.hovedinnhold {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 16px 100px;
+}
+
+/* Calorie Banner */
+.kalori-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+}
+
+.kalori-banner-item {
+    flex: 1;
+    text-align: center;
+}
+
+.kalori-banner-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.kalori-banner-verdi {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.kalori-banner-separator {
+    width: 1px;
+    height: 36px;
+    background: var(--border-color);
+    margin: 0 4px;
+}
+
+/* Meal Type Selector */
+.maaltidstype-velger {
+    margin-bottom: 20px;
+}
+
+.maaltidstype-velger h2 {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.maaltidstype-knapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.maaltidstype-knapp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 16px 10px;
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    color: var(--text-secondary);
+}
+
+.maaltidstype-knapp:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+    transform: scale(1.02);
+}
+
+.maaltidstype-knapp.aktiv {
+    border-color: var(--accent);
+    background: rgba(0, 113, 227, 0.15);
+    color: var(--accent);
+}
+
+.maaltidstype-ikon {
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+.maaltidstype-tekst {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Goal Selection */
+.mal-velger {
+    margin-bottom: 24px;
+}
+
+.mal-velger h2 {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.mal-knapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.mal-knapp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 16px;
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.mal-knapp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mal-knapp:hover {
+    transform: scale(1.02);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.mal-knapp:hover::before {
+    opacity: 1;
+}
+
+.mal-knapp.aktiv[data-mal="byggeMuskler"] {
+    border-color: var(--accent-muscle);
+    background: linear-gradient(180deg, rgba(48, 209, 88, 0.2) 0%, rgba(48, 209, 88, 0.05) 100%);
+}
+
+.mal-knapp.aktiv[data-mal="gaNedIVekt"] {
+    border-color: var(--accent-weight);
+    background: linear-gradient(180deg, rgba(255, 55, 95, 0.2) 0%, rgba(255, 55, 95, 0.05) 100%);
+}
+
+.mal-ikon {
+    font-size: 2.5rem;
+}
+
+.mal-tekst {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.mal-beskrivelse {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* Generate Button */
+.generer-seksjon {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.generer-knapp {
+    padding: 16px 40px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border: none;
+    border-radius: 980px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.generer-knapp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+}
+
+.generer-knapp:hover {
+    transform: scale(1.05);
+    background: #0077ed;
+}
+
+.generer-knapp:active {
+    transform: scale(0.98);
+}
+
+/* Result Section */
+.middag-resultat {
+    min-height: 100px;
+}
+
+.placeholder {
+    text-align: center;
+    padding: 48px 24px;
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.placeholder p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+/* Variation Badge */
+.variasjons-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 980px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.variasjons-badge.ny-rett {
+    background: rgba(48, 209, 88, 0.15);
+    color: var(--accent-muscle);
+    border: 1px solid rgba(48, 209, 88, 0.3);
+}
+
+.variasjons-badge.lenge-siden {
+    background: rgba(0, 113, 227, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(0, 113, 227, 0.3);
+}
+
+/* Meal Type Label */
+.maaltid-type-label {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+}
+
+/* Dinner Card */
+.middag-kort {
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.middag-bilde-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.middag-bilde {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.middag-kort:hover .middag-bilde {
+    transform: scale(1.05);
+}
+
+.middag-innhold {
+    padding: 24px;
+}
+
+.middag-navn {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.middag-beskrivelse {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.tilberedningstid {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 980px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+}
+
+/* Section Header */
+.seksjon-header {
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid var(--border-color);
+    margin-bottom: 12px;
+}
+
+.seksjon-header h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+/* Nutrition Grid */
+.naering-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.naering-item {
+    text-align: center;
+    padding: 16px 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+}
+
+.naering-item.kalorier { border-bottom: 2px solid var(--accent); }
+.naering-item.protein { border-bottom: 2px solid var(--accent-muscle); }
+.naering-item.karbo { border-bottom: 2px solid #0071e3; }
+.naering-item.fett-item { border-bottom: 2px solid var(--accent-weight); }
+
+.naering-verdi {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.naering-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+/* Shopping List */
+.ingrediens-liste {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.ingrediens-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.ingrediens-item:last-child {
+    border-bottom: none;
+}
+
+.ingrediens-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.ingrediens-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent-muscle);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.ingrediens-item input[type="checkbox"]:checked + .ingrediens-tekst {
+    text-decoration: line-through;
+    color: var(--text-tertiary);
+}
+
+.ingrediens-tekst {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-weight: 400;
+}
+
+/* Steps / Instructions */
+.steg-liste {
+    margin-bottom: 24px;
+}
+
+.steg-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.steg-item:last-child {
+    border-bottom: none;
+}
+
+.steg-nummer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.steg-tekst {
+    flex: 1;
+    padding-top: 4px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+/* Spist denne (Eaten) Button */
+.spist-knapp {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-top: 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background: var(--accent-muscle);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.spist-knapp:hover {
+    background: #28b74d;
+    transform: scale(1.02);
+}
+
+.spist-knapp:active {
+    transform: scale(0.98);
+}
+
+.spist-knapp.logget {
+    background: var(--text-tertiary);
+    cursor: default;
+}
+
+/* ===========================
+   PROFILE TAB
+   =========================== */
+.profil-kort {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 32px 24px;
+}
+
+.profil-kort h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.profil-intro {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+}
+
+.profil-skjema {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.profil-felt label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.profil-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profil-input-wrap input,
+.profil-felt select {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.3s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.profil-input-wrap input:focus,
+.profil-felt select:focus {
+    border-color: var(--accent);
+}
+
+.profil-input-wrap input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.felt-enhet {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    min-width: 24px;
+}
+
+.profil-felt select {
+    width: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%2386868b'%3E%3Cpath d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+/* Gender / Goal Toggle */
+.kjonn-velger {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.kjonn-knapp,
+.profil-mal-knapp {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.kjonn-knapp:hover,
+.profil-mal-knapp:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+}
+
+.kjonn-knapp.aktiv,
+.profil-mal-knapp.aktiv {
+    background: rgba(0, 113, 227, 0.2);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Calculation Results */
+.beregning-resultat {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.beregning-element {
+    text-align: center;
+    padding: 20px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+}
+
+.beregning-element.fremhevet {
+    background: rgba(0, 113, 227, 0.1);
+    border-color: rgba(0, 113, 227, 0.3);
+}
+
+.beregning-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.beregning-verdi {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.beregning-element.fremhevet .beregning-verdi {
+    color: var(--accent);
+}
+
+.beregning-enhet {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}
+
+/* Macro Goals */
+.makro-maal {
+    margin-bottom: 24px;
+}
+
+.makro-maal h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.makro-maal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.makro-maal-item {
+    text-align: center;
+    padding: 14px 8px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.makro-maal-item.protein { border-bottom: 2px solid var(--accent-muscle); }
+.makro-maal-item.karbo { border-bottom: 2px solid var(--accent); }
+.makro-maal-item.fett { border-bottom: 2px solid var(--accent-weight); }
+
+.makro-maal-verdi {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.makro-maal-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+/* Meal Distribution in Profile */
+.maaltids-fordeling {
+    margin-bottom: 24px;
+}
+
+.maaltids-fordeling h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.maaltids-fordeling-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.maaltids-fordeling-item {
+    text-align: center;
+    padding: 14px 8px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.fordeling-ikon {
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+}
+
+.fordeling-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+}
+
+.fordeling-verdi {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.fordeling-enhet {
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+}
+
+/* Save Button */
+.lagre-knapp {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.lagre-knapp:hover {
+    background: #0077ed;
+    transform: scale(1.02);
+}
+
+.lagre-knapp:active {
+    transform: scale(0.98);
+}
+
+/* ===========================
+   WEEKLY PLAN TAB
+   =========================== */
+.ukesplan-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.ukesplan-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.ukesplan-intro {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.ukesplan-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ukesplan-dag-kort {
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.ukesplan-dag-kort:hover {
+    transform: scale(1.01);
+}
+
+.ukesplan-dag-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.ukesplan-dag-navn {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+}
+
+.ukesplan-dag-total {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.ukesplan-dag-maaltider {
+    padding: 4px 0;
+}
+
+.ukesplan-maaltid-rad {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ukesplan-maaltid-rad:last-child {
+    border-bottom: none;
+}
+
+.ukesplan-maaltid-ikon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    width: 24px;
+    text-align: center;
+}
+
+.ukesplan-maaltid-navn {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ukesplan-maaltid-navn.ingen-rett {
+    color: var(--text-tertiary);
+    font-style: italic;
+}
+
+.ukesplan-maaltid-kal {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+/* Weekly Summary */
+.ukesplan-oppsummering {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+.ukesplan-oppsummering h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.ukesplan-stats,
+.oppsummering-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.opps-element {
+    text-align: center;
+    padding: 12px 8px;
+}
+
+.opps-verdi {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.opps-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* ===========================
+   PROGRESSION TAB
+   =========================== */
+
+/* Stat Cards */
+.statistikk-rad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.stat-kort {
+    text-align: center;
+    padding: 20px 12px;
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+}
+
+.stat-verdi {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+/* Weight Log */
+.vekt-logg-seksjon {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.vekt-logg-seksjon h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.vekt-logg-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vekt-logg-input input {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.vekt-logg-input input:focus {
+    border-color: var(--accent);
+}
+
+.vekt-logg-input input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.logg-knapp {
+    padding: 14px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.logg-knapp:hover {
+    background: #0077ed;
+}
+
+.logg-knapp:active {
+    transform: scale(0.97);
+}
+
+/* Weight Chart */
+.graf-seksjon {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.graf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.graf-header h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.graf-periode-velger {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-card-solid);
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.periode-knapp {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.periode-knapp:hover {
+    color: var(--text-primary);
+}
+
+.periode-knapp.aktiv {
+    background: var(--accent);
+    color: white;
+}
+
+.graf-seksjon canvas {
+    display: block;
+    width: 100%;
+}
+
+/* Macro Section */
+.makro-seksjon {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.makro-seksjon h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.makro-innhold {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.makro-innhold canvas {
+    flex-shrink: 0;
+}
+
+.makro-detaljer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.makro-rad {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.makro-farge {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.protein-rad .makro-farge { background: var(--accent-muscle); }
+.karbo-rad .makro-farge { background: var(--accent); }
+.fett-rad .makro-farge { background: var(--accent-weight); }
+
+.makro-navn {
+    flex: 1;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.makro-verdi {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Adaptive Adjustment */
+.justering-seksjon {
+    background: linear-gradient(135deg, rgba(0, 113, 227, 0.1) 0%, rgba(48, 209, 88, 0.05) 100%);
+    border: 1px solid rgba(0, 113, 227, 0.25);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.justering-seksjon h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.justering-tekst {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.justering-detaljer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.justering-detaljer strong {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.justering-pil {
+    font-size: 1.25rem;
+    color: var(--accent);
+}
+
+/* Weekly Report */
+.uke-oppsummering {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.uke-oppsummering h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+}
+
+.uke-oppsummering .oppsummering-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Meal Timeline */
+.tidslinje-seksjon {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.tidslinje-seksjon h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+}
+
+.tidslinje-dag {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tidslinje-dag:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.tidslinje-dag:first-child {
+    padding-top: 0;
+}
+
+.tidslinje-dato {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.dato-tekst {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: capitalize;
+}
+
+.dato-total {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.tidslinje-maaltider {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tidslinje-maaltid {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+}
+
+.maaltid-type-ikon {
+    font-size: 1rem;
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
+}
+
+.maaltid-navn {
+    flex: 1;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.maaltid-kalorier {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.toast-melding {
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #000;
+    border-radius: 980px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    pointer-events: auto;
+}
+
+.toast-melding.vis {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+}
+
+/* Animations */
+.vis-animasjon {
+    animation: fadeInUp 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+    .header {
+        padding: 48px 16px 16px;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .undertittel {
+        font-size: 0.85rem;
+        margin-bottom: 14px;
+    }
+
+    .tab-navigasjon {
+        max-width: 100%;
+    }
+
+    .hovedinnhold {
+        padding: 16px 12px 120px;
+    }
+
+    .mal-knapper {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .mal-knapp {
+        padding: 18px 12px;
+    }
+
+    .mal-ikon {
+        font-size: 2rem;
+    }
+
+    .mal-tekst {
+        font-size: 0.9rem;
+    }
+
+    .naering-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .middag-bilde-container {
+        height: 220px;
+    }
+
+    .middag-innhold {
+        padding: 20px 16px;
+    }
+
+    .beregning-resultat {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .beregning-element {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        text-align: left;
+    }
+
+    .beregning-verdi {
+        font-size: 1.25rem;
+    }
+
+    .makro-maal-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .statistikk-rad {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .stat-verdi {
+        font-size: 1.35rem;
+    }
+
+    .makro-innhold {
+        flex-direction: column;
+    }
+
+    .makro-innhold canvas {
+        margin: 0 auto;
+    }
+
+    .maaltidstype-knapper {
+        gap: 6px;
+    }
+
+    .maaltidstype-knapp {
+        padding: 12px 8px;
+    }
+
+    .maaltidstype-ikon {
+        font-size: 1.5rem;
+    }
+
+    .maaltids-fordeling-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .ukesplan-stats,
+    .oppsummering-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .uke-oppsummering .oppsummering-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .justering-detaljer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .justering-pil {
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 40px 12px 12px;
+    }
+
+    .tab-knapp {
+        padding: 8px 4px;
+    }
+
+    .tab-ikon {
+        font-size: 1.1rem;
+    }
+
+    .tab-label {
+        font-size: 0.65rem;
+    }
+
+    .kalori-banner {
+        padding: 12px 10px;
+    }
+
+    .kalori-banner-verdi {
+        font-size: 0.95rem;
+    }
+
+    .generer-knapp {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .profil-kort {
+        padding: 24px 16px;
+    }
+
+    .statistikk-rad {
+        gap: 6px;
+    }
+
+    .stat-kort {
+        padding: 14px 8px;
+    }
+
+    .stat-verdi {
+        font-size: 1.15rem;
+    }
+
+    .stat-label {
+        font-size: 0.6rem;
+    }
+}

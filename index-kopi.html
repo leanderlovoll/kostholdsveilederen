@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Middagsgenerator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>Middagsgenerator</h1>
+            <p class="undertittel">Skreddersydde middager tilpasset dine mål</p>
+
+            <nav class="tab-navigasjon">
+                <button class="tab-knapp aktiv" data-tab="hjem">
+                    <span class="tab-ikon">🍽️</span>
+                    <span class="tab-label">Middag</span>
+                </button>
+                <button class="tab-knapp" data-tab="profil">
+                    <span class="tab-ikon">👤</span>
+                    <span class="tab-label">Profil</span>
+                </button>
+                <button class="tab-knapp" data-tab="ukesplan">
+                    <span class="tab-ikon">📅</span>
+                    <span class="tab-label">Ukesplan</span>
+                </button>
+                <button class="tab-knapp" data-tab="progresjon">
+                    <span class="tab-ikon">📈</span>
+                    <span class="tab-label">Progresjon</span>
+                </button>
+            </nav>
+        </header>
+
+        <main class="hovedinnhold">
+            <!-- TAB 1: Hjem - Middagsgenerator -->
+            <section id="visning-hjem" class="visning aktiv">
+                <div class="kalori-banner" id="kalori-banner" style="display:none">
+                    <div class="kalori-banner-item">
+                        <span class="kalori-banner-label">Dagens mål</span>
+                        <span class="kalori-banner-verdi" id="banner-mal">-- kcal</span>
+                    </div>
+                    <div class="kalori-banner-separator"></div>
+                    <div class="kalori-banner-item">
+                        <span class="kalori-banner-label">Spist i dag</span>
+                        <span class="kalori-banner-verdi" id="banner-spist">0 kcal</span>
+                    </div>
+                    <div class="kalori-banner-separator"></div>
+                    <div class="kalori-banner-item">
+                        <span class="kalori-banner-label">Gjenstår</span>
+                        <span class="kalori-banner-verdi" id="banner-gjenstar">-- kcal</span>
+                    </div>
+                </div>
+
+                <section class="mal-velger">
+                    <h2>Velg ditt mål</h2>
+                    <div class="mal-knapper">
+                        <button class="mal-knapp aktiv" data-mal="byggeMuskler">
+                            <span class="mal-ikon">💪</span>
+                            <span class="mal-tekst">Bygge muskler</span>
+                            <span class="mal-beskrivelse">Høyprotein måltider for optimal muskelbygging</span>
+                        </button>
+                        <button class="mal-knapp" data-mal="gaNedIVekt">
+                            <span class="mal-ikon">⚡</span>
+                            <span class="mal-tekst">Gå ned i vekt</span>
+                            <span class="mal-beskrivelse">Lavkalori retter som holder deg mett</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="generer-seksjon">
+                    <button id="generer-knapp" class="generer-knapp">
+                        Generer middag
+                    </button>
+                </section>
+
+                <section id="middag-resultat" class="middag-resultat">
+                    <div class="placeholder">
+                        <p>Klikk på knappen for å generere din perfekte middag</p>
+                    </div>
+                </section>
+            </section>
+
+            <!-- TAB 2: Profil -->
+            <section id="visning-profil" class="visning">
+                <div class="profil-kort">
+                    <h2>Din profil</h2>
+                    <p class="profil-intro">Fyll inn informasjonen din for nøyaktig beregning av kalori- og næringsbehov.</p>
+
+                    <div class="profil-skjema">
+                        <div class="profil-felt">
+                            <label>Kjønn</label>
+                            <div class="kjonn-velger">
+                                <button class="kjonn-knapp aktiv" data-kjonn="mann">Mann</button>
+                                <button class="kjonn-knapp" data-kjonn="kvinne">Kvinne</button>
+                            </div>
+                        </div>
+
+                        <div class="profil-felt">
+                            <label for="alder-input">Alder</label>
+                            <div class="profil-input-wrap">
+                                <input type="number" id="alder-input" min="15" max="80" placeholder="25">
+                                <span class="felt-enhet">år</span>
+                            </div>
+                        </div>
+
+                        <div class="profil-felt">
+                            <label for="hoyde-input">Høyde</label>
+                            <div class="profil-input-wrap">
+                                <input type="number" id="hoyde-input" min="140" max="220" placeholder="180">
+                                <span class="felt-enhet">cm</span>
+                            </div>
+                        </div>
+
+                        <div class="profil-felt">
+                            <label for="profil-vekt-input">Vekt</label>
+                            <div class="profil-input-wrap">
+                                <input type="number" id="profil-vekt-input" min="40" max="200" step="0.1" placeholder="80">
+                                <span class="felt-enhet">kg</span>
+                            </div>
+                        </div>
+
+                        <div class="profil-felt">
+                            <label for="aktivitet-velger">Aktivitetsnivå</label>
+                            <select id="aktivitet-velger">
+                                <option value="1.2">Stillesittende (kontorjobb)</option>
+                                <option value="1.375">Lett aktiv (1-3 dager/uke)</option>
+                                <option value="1.55" selected>Moderat aktiv (3-5 dager/uke)</option>
+                                <option value="1.725">Veldig aktiv (6-7 dager/uke)</option>
+                                <option value="1.9">Ekstremt aktiv (2x daglig)</option>
+                            </select>
+                        </div>
+
+                        <div class="profil-felt">
+                            <label>Mål</label>
+                            <div class="kjonn-velger">
+                                <button class="profil-mal-knapp aktiv" data-mal="byggeMuskler">Bygge muskler</button>
+                                <button class="profil-mal-knapp" data-mal="gaNedIVekt">Gå ned i vekt</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="beregning-resultat">
+                        <div class="beregning-element">
+                            <span class="beregning-label">BMR</span>
+                            <span class="beregning-verdi" id="bmr-verdi">--</span>
+                            <span class="beregning-enhet">kcal/dag</span>
+                        </div>
+                        <div class="beregning-element">
+                            <span class="beregning-label">TDEE</span>
+                            <span class="beregning-verdi" id="tdee-verdi">--</span>
+                            <span class="beregning-enhet">kcal/dag</span>
+                        </div>
+                        <div class="beregning-element fremhevet">
+                            <span class="beregning-label">Ditt mål</span>
+                            <span class="beregning-verdi" id="maal-kalorier-verdi">--</span>
+                            <span class="beregning-enhet">kcal/dag</span>
+                        </div>
+                    </div>
+
+                    <div class="makro-maal" id="makro-maal" style="display:none">
+                        <h3>Daglig makrofordeling</h3>
+                        <div class="makro-maal-grid">
+                            <div class="makro-maal-item protein">
+                                <span class="makro-maal-verdi" id="maal-protein">--</span>
+                                <span class="makro-maal-label">Protein (g)</span>
+                            </div>
+                            <div class="makro-maal-item karbo">
+                                <span class="makro-maal-verdi" id="maal-karbo">--</span>
+                                <span class="makro-maal-label">Karbohydrater (g)</span>
+                            </div>
+                            <div class="makro-maal-item fett">
+                                <span class="makro-maal-verdi" id="maal-fett">--</span>
+                                <span class="makro-maal-label">Fett (g)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="lagre-profil-knapp" class="lagre-knapp">Lagre profil</button>
+                </div>
+            </section>
+
+            <!-- TAB 3: Ukesplan -->
+            <section id="visning-ukesplan" class="visning">
+                <div class="ukesplan-header">
+                    <h2>Ukesplan</h2>
+                    <p class="ukesplan-intro">Generer en komplett ukesplan med varierte middager tilpasset dine mål.</p>
+                    <button id="generer-ukesplan-knapp" class="generer-knapp">
+                        Generer ny ukesplan
+                    </button>
+                </div>
+                <div id="ukesplan-innhold" class="ukesplan-grid">
+                    <div class="placeholder">
+                        <p>Klikk knappen for å generere din ukesplan</p>
+                    </div>
+                </div>
+                <div id="ukesplan-oppsummering" class="ukesplan-oppsummering" style="display:none">
+                    <h3>Ukesoppsummering</h3>
+                    <div class="ukesplan-stats" id="ukesplan-stats"></div>
+                </div>
+            </section>
+
+            <!-- TAB 4: Progresjon -->
+            <section id="visning-progresjon" class="visning">
+                <div class="statistikk-rad">
+                    <div class="stat-kort">
+                        <span class="stat-verdi" id="streak-verdi">0</span>
+                        <span class="stat-label">Dager på rad</span>
+                    </div>
+                    <div class="stat-kort">
+                        <span class="stat-verdi" id="totalt-maaltider">0</span>
+                        <span class="stat-label">Måltider logget</span>
+                    </div>
+                    <div class="stat-kort">
+                        <span class="stat-verdi" id="vekt-endring">--</span>
+                        <span class="stat-label">Vektendring</span>
+                    </div>
+                </div>
+
+                <div class="vekt-logg-seksjon">
+                    <h3>Logg vekt</h3>
+                    <div class="vekt-logg-input">
+                        <input type="number" id="vekt-logg-input" step="0.1" min="40" max="200" placeholder="80.0">
+                        <span class="felt-enhet">kg</span>
+                        <button id="logg-vekt-knapp" class="logg-knapp">Logg</button>
+                    </div>
+                </div>
+
+                <div class="graf-seksjon">
+                    <div class="graf-header">
+                        <h3>Vektutvikling</h3>
+                        <div class="graf-periode-velger">
+                            <button class="periode-knapp aktiv" data-periode="30">30d</button>
+                            <button class="periode-knapp" data-periode="90">90d</button>
+                            <button class="periode-knapp" data-periode="0">Alt</button>
+                        </div>
+                    </div>
+                    <canvas id="vekt-graf"></canvas>
+                </div>
+
+                <div class="makro-seksjon">
+                    <h3>Makrofordeling denne uken</h3>
+                    <div class="makro-innhold">
+                        <canvas id="makro-graf"></canvas>
+                        <div class="makro-detaljer">
+                            <div class="makro-rad protein-rad">
+                                <span class="makro-farge"></span>
+                                <span class="makro-navn">Protein</span>
+                                <span class="makro-verdi" id="makro-protein">-- g</span>
+                            </div>
+                            <div class="makro-rad karbo-rad">
+                                <span class="makro-farge"></span>
+                                <span class="makro-navn">Karbohydrater</span>
+                                <span class="makro-verdi" id="makro-karbo">-- g</span>
+                            </div>
+                            <div class="makro-rad fett-rad">
+                                <span class="makro-farge"></span>
+                                <span class="makro-navn">Fett</span>
+                                <span class="makro-verdi" id="makro-fett">-- g</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="justering-seksjon" id="justering-kort" style="display:none">
+                    <h3>Automatisk justering</h3>
+                    <p class="justering-tekst" id="justering-tekst"></p>
+                    <div class="justering-detaljer">
+                        <span>Forrige mål: <strong id="forrige-maal">--</strong> kcal</span>
+                        <span class="justering-pil">→</span>
+                        <span>Nytt mål: <strong id="nytt-maal">--</strong> kcal</span>
+                    </div>
+                    <button id="godta-justering-knapp" class="lagre-knapp">Godta justering</button>
+                </div>
+
+                <div class="uke-oppsummering">
+                    <h3>Ukesrapport</h3>
+                    <div class="oppsummering-grid" id="uke-oppsummering-innhold">
+                        <div class="placeholder">
+                            <p>Logg måltider for å se ukesrapport</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tidslinje-seksjon">
+                    <h3>Måltidshistorikk</h3>
+                    <div id="maaltids-tidslinje" class="tidslinje">
+                        <div class="placeholder">
+                            <p>Ingen måltider logget ennå</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Designet for resultater</p>
+        </footer>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/lagring.js"></script>
+    <script src="js/profil.js"></script>
+    <script src="js/graf.js"></script>
+    <script src="js/progresjon.js"></script>
+    <script src="js/ukesplan.js"></script>
+    <script src="js/smarte-funksjoner.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
