@@ -1,7 +1,7 @@
 // lagring.js - localStorage abstraksjon for Middagsgenerator
 
 const LAGRING_NOKKEL = 'middagsgenerator_data';
-const LAGRING_VERSJON = 2;
+const LAGRING_VERSJON = 3;
 
 const standardData = {
     versjon: LAGRING_VERSJON,
@@ -26,6 +26,9 @@ const standardData = {
         basisTDEE: null,
         gjeldendeMal: null,
         justeringer: []
+    },
+    mealprep: {
+        retter: []
     }
 };
 
@@ -102,6 +105,8 @@ function migrerData(gammelData) {
             ny.ukesplan = gammelPlan;
         }
     }
+
+    if (gammelData.mealprep) ny.mealprep = gammelData.mealprep;
 
     ny.versjon = LAGRING_VERSJON;
     lagreData(ny);

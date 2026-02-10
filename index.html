@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Middagsgenerator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230F766E'/><text y='70' x='50' text-anchor='middle' fill='white' font-size='50' font-family='sans-serif' font-weight='700'>M</text></svg>">
 </head>
 <body>
     <div class="app-container">
@@ -13,23 +16,17 @@
             <h1>Middagsgenerator</h1>
             <p class="undertittel">Skreddersydde måltider tilpasset dine mål</p>
 
+            <button id="tema-toggle" class="tema-toggle" aria-label="Bytt tema">
+                <span class="tema-ikon-lys">&#9788;</span>
+                <span class="tema-ikon-mork">&#9790;</span>
+            </button>
+
             <nav class="tab-navigasjon">
-                <button class="tab-knapp aktiv" data-tab="hjem">
-                    <span class="tab-ikon">🍽️</span>
-                    <span class="tab-label">Måltid</span>
-                </button>
-                <button class="tab-knapp" data-tab="profil">
-                    <span class="tab-ikon">👤</span>
-                    <span class="tab-label">Profil</span>
-                </button>
-                <button class="tab-knapp" data-tab="ukesplan">
-                    <span class="tab-ikon">📅</span>
-                    <span class="tab-label">Ukesplan</span>
-                </button>
-                <button class="tab-knapp" data-tab="progresjon">
-                    <span class="tab-ikon">📈</span>
-                    <span class="tab-label">Progresjon</span>
-                </button>
+                <button class="tab-knapp aktiv" data-tab="hjem">Måltid</button>
+                <button class="tab-knapp" data-tab="profil">Profil</button>
+                <button class="tab-knapp" data-tab="ukesplan">Ukesplan</button>
+                <button class="tab-knapp" data-tab="mealprep">Mealprep</button>
+                <button class="tab-knapp" data-tab="progresjon">Progresjon</button>
             </nav>
         </header>
 
@@ -56,18 +53,9 @@
                 <section class="maaltidstype-velger">
                     <h2>Velg måltidstype</h2>
                     <div class="maaltidstype-knapper">
-                        <button class="maaltidstype-knapp" data-type="frokost">
-                            <span class="maaltidstype-ikon">🥣</span>
-                            <span class="maaltidstype-tekst">Frokost</span>
-                        </button>
-                        <button class="maaltidstype-knapp" data-type="lunsj">
-                            <span class="maaltidstype-ikon">🥗</span>
-                            <span class="maaltidstype-tekst">Lunsj</span>
-                        </button>
-                        <button class="maaltidstype-knapp aktiv" data-type="middag">
-                            <span class="maaltidstype-ikon">🍽️</span>
-                            <span class="maaltidstype-tekst">Middag</span>
-                        </button>
+                        <button class="maaltidstype-knapp" data-type="frokost">Frokost</button>
+                        <button class="maaltidstype-knapp" data-type="lunsj">Lunsj</button>
+                        <button class="maaltidstype-knapp aktiv" data-type="middag">Middag</button>
                     </div>
                 </section>
 
@@ -75,12 +63,10 @@
                     <h2>Velg ditt mål</h2>
                     <div class="mal-knapper">
                         <button class="mal-knapp aktiv" data-mal="byggeMuskler">
-                            <span class="mal-ikon">💪</span>
                             <span class="mal-tekst">Bygge muskler</span>
                             <span class="mal-beskrivelse">Høyprotein måltider for optimal muskelbygging</span>
                         </button>
                         <button class="mal-knapp" data-mal="gaNedIVekt">
-                            <span class="mal-ikon">⚡</span>
                             <span class="mal-tekst">Gå ned i vekt</span>
                             <span class="mal-beskrivelse">Lavkalori retter som holder deg mett</span>
                         </button>
@@ -199,19 +185,16 @@
                         <h3>Kalorifordeling per måltid</h3>
                         <div class="maaltids-fordeling-grid">
                             <div class="maaltids-fordeling-item">
-                                <span class="fordeling-ikon">🥣</span>
                                 <span class="fordeling-label">Frokost (25%)</span>
                                 <span class="fordeling-verdi" id="fordeling-frokost">--</span>
                                 <span class="fordeling-enhet">kcal</span>
                             </div>
                             <div class="maaltids-fordeling-item">
-                                <span class="fordeling-ikon">🥗</span>
                                 <span class="fordeling-label">Lunsj (35%)</span>
                                 <span class="fordeling-verdi" id="fordeling-lunsj">--</span>
                                 <span class="fordeling-enhet">kcal</span>
                             </div>
                             <div class="maaltids-fordeling-item">
-                                <span class="fordeling-ikon">🍽️</span>
                                 <span class="fordeling-label">Middag (40%)</span>
                                 <span class="fordeling-verdi" id="fordeling-middag">--</span>
                                 <span class="fordeling-enhet">kcal</span>
@@ -241,9 +224,55 @@
                     <h3>Ukesoppsummering</h3>
                     <div class="ukesplan-stats" id="ukesplan-stats"></div>
                 </div>
+                <div id="handleliste-seksjon" class="handleliste-seksjon" style="display:none">
+                    <h3>Handleliste for uken</h3>
+                    <div id="handleliste-innhold" class="handleliste-innhold"></div>
+                </div>
             </section>
 
-            <!-- TAB 4: Progresjon -->
+            <!-- TAB 4: Mealprep -->
+            <section id="visning-mealprep" class="visning">
+                <div class="mealprep-header">
+                    <h2>Mealprep</h2>
+                    <p class="mealprep-intro">Velg retter å lage i store porsjoner og fordel utover uken.</p>
+                </div>
+
+                <div class="mealprep-legg-til">
+                    <div class="mealprep-velger-rad">
+                        <select id="mealprep-type-velger">
+                            <option value="middag">Middag</option>
+                            <option value="lunsj">Lunsj</option>
+                            <option value="frokost">Frokost</option>
+                        </select>
+                        <select id="mealprep-rett-velger">
+                            <option value="">Velg en rett...</option>
+                        </select>
+                        <div class="mealprep-porsjoner-wrap">
+                            <label for="mealprep-porsjoner">Porsjoner</label>
+                            <input type="number" id="mealprep-porsjoner" min="2" max="7" value="5">
+                        </div>
+                        <button id="mealprep-legg-til-knapp" class="lagre-knapp">Legg til</button>
+                    </div>
+                </div>
+
+                <div id="mealprep-liste" class="mealprep-liste">
+                    <div class="placeholder">
+                        <p>Legg til retter for å starte mealpreppen</p>
+                    </div>
+                </div>
+
+                <div id="mealprep-oppsummering" class="mealprep-oppsummering" style="display:none">
+                    <h3>Ukesoppsummering</h3>
+                    <div id="mealprep-stats" class="ukesplan-stats"></div>
+                </div>
+
+                <div id="mealprep-handleliste" class="handleliste-seksjon" style="display:none">
+                    <h3>Samlet handleliste</h3>
+                    <div id="mealprep-handleliste-innhold" class="handleliste-innhold"></div>
+                </div>
+            </section>
+
+            <!-- TAB 5: Progresjon -->
             <section id="visning-progresjon" class="visning">
                 <div class="statistikk-rad">
                     <div class="stat-kort">
@@ -310,7 +339,7 @@
                     <p class="justering-tekst" id="justering-tekst"></p>
                     <div class="justering-detaljer">
                         <span>Forrige mål: <strong id="forrige-maal">--</strong> kcal</span>
-                        <span class="justering-pil">→</span>
+                        <span class="justering-pil">&rarr;</span>
                         <span>Nytt mål: <strong id="nytt-maal">--</strong> kcal</span>
                     </div>
                     <button id="godta-justering-knapp" class="lagre-knapp">Godta justering</button>
@@ -349,6 +378,7 @@
     <script src="js/graf.js"></script>
     <script src="js/progresjon.js"></script>
     <script src="js/ukesplan.js"></script>
+    <script src="js/mealprep.js"></script>
     <script src="js/smarte-funksjoner.js"></script>
     <script src="js/app.js"></script>
 </body>

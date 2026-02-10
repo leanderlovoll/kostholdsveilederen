@@ -1,9 +1,14 @@
 // graf.js - Canvas-baserte grafer for vekt og makro
 
+function erDarkMode() {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+}
+
 function tegnVektGraf(canvasId, vektData, antallDager) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    const dark = erDarkMode();
 
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -27,8 +32,8 @@ function tegnVektGraf(canvasId, vektData, antallDager) {
     ctx.clearRect(0, 0, bredde, hoyde);
 
     if (filtrertData.length < 2) {
-        ctx.fillStyle = '#48484a';
-        ctx.font = '14px -apple-system, sans-serif';
+        ctx.fillStyle = '#9CA3AF';
+        ctx.font = '14px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('Logg vekt i minst 2 dager for å se grafen', bredde / 2, hoyde / 2);
         return;
@@ -40,7 +45,7 @@ function tegnVektGraf(canvasId, vektData, antallDager) {
     const range = maxVekt - minVekt || 1;
 
     // Rutenett
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+    ctx.strokeStyle = dark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)';
     ctx.lineWidth = 1;
     for (let i = 0; i <= 5; i++) {
         const y = padding.top + (i / 5) * grafHoyde;
@@ -51,8 +56,9 @@ function tegnVektGraf(canvasId, vektData, antallDager) {
     }
 
     // Linje
+    const linjeFarge = dark ? '#14B8A6' : '#0F766E';
     ctx.beginPath();
-    ctx.strokeStyle = '#0071e3';
+    ctx.strokeStyle = linjeFarge;
     ctx.lineWidth = 2.5;
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
@@ -70,8 +76,13 @@ function tegnVektGraf(canvasId, vektData, antallDager) {
 
     // Gradient under linjen
     const gradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + grafHoyde);
-    gradient.addColorStop(0, 'rgba(0, 113, 227, 0.3)');
-    gradient.addColorStop(1, 'rgba(0, 113, 227, 0.0)');
+    if (dark) {
+        gradient.addColorStop(0, 'rgba(20, 184, 166, 0.2)');
+        gradient.addColorStop(1, 'rgba(20, 184, 166, 0.0)');
+    } else {
+        gradient.addColorStop(0, 'rgba(15, 118, 110, 0.15)');
+        gradient.addColorStop(1, 'rgba(15, 118, 110, 0.0)');
+    }
 
     ctx.lineTo(punkter[punkter.length - 1].x, padding.top + grafHoyde);
     ctx.lineTo(punkter[0].x, padding.top + grafHoyde);
@@ -80,19 +91,21 @@ function tegnVektGraf(canvasId, vektData, antallDager) {
     ctx.fill();
 
     // Datapunkter
+    const punktStroke = dark ? '#1F2937' : '#FFFFFF';
     punkter.forEach(p => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#0071e3';
+        ctx.fillStyle = linjeFarge;
         ctx.fill();
-        ctx.strokeStyle = '#000';
+        ctx.strokeStyle = punktStroke;
         ctx.lineWidth = 2;
         ctx.stroke();
     });
 
     // X-akse datoer
-    ctx.fillStyle = '#86868b';
-    ctx.font = '10px -apple-system, sans-serif';
+    const tekstFarge = dark ? '#D1D5DB' : '#6B7280';
+    ctx.fillStyle = tekstFarge;
+    ctx.font = '10px Inter, sans-serif';
     ctx.textAlign = 'center';
     const steg = Math.max(1, Math.floor(filtrertData.length / 6));
     filtrertData.forEach((punkt, i) => {
@@ -116,6 +129,7 @@ function tegnMakroGraf(canvasId, protein, karbohydrater, fett) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    const dark = erDarkMode();
 
     const dpr = window.devicePixelRatio || 1;
     const size = 200;
@@ -132,8 +146,8 @@ function tegnMakroGraf(canvasId, protein, karbohydrater, fett) {
     ctx.clearRect(0, 0, size, size);
 
     if (total === 0) {
-        ctx.fillStyle = '#48484a';
-        ctx.font = '12px -apple-system, sans-serif';
+        ctx.fillStyle = '#9CA3AF';
+        ctx.font = '12px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('Ingen data', sentrum.x, sentrum.y);
@@ -141,13 +155,15 @@ function tegnMakroGraf(canvasId, protein, karbohydrater, fett) {
     }
 
     const segmenter = [
-        { verdi: protein * 4, farge: '#30d158' },
-        { verdi: karbohydrater * 4, farge: '#0071e3' },
-        { verdi: fett * 9, farge: '#ff375f' }
+        { verdi: protein * 4, farge: dark ? '#34D399' : '#059669' },
+        { verdi: karbohydrater * 4, farge: dark ? '#60A5FA' : '#2563EB' },
+        { verdi: fett * 9, farge: dark ? '#FBBF24' : '#D97706' }
     ];
 
     const totalKcal = segmenter.reduce((s, seg) => s + seg.verdi, 0);
     let startVinkel = -Math.PI / 2;
+
+    const segmentStroke = dark ? '#1F2937' : '#FFFFFF';
 
     segmenter.forEach(seg => {
         const sluttVinkel = startVinkel + (seg.verdi / totalKcal) * Math.PI * 2;
@@ -157,7 +173,7 @@ function tegnMakroGraf(canvasId, protein, karbohydrater, fett) {
         ctx.closePath();
         ctx.fillStyle = seg.farge;
         ctx.fill();
-        ctx.strokeStyle = '#1c1c1e';
+        ctx.strokeStyle = segmentStroke;
         ctx.lineWidth = 2;
         ctx.stroke();
         startVinkel = sluttVinkel;
@@ -166,16 +182,16 @@ function tegnMakroGraf(canvasId, protein, karbohydrater, fett) {
     // Donut hull
     ctx.beginPath();
     ctx.arc(sentrum.x, sentrum.y, radius * 0.55, 0, Math.PI * 2);
-    ctx.fillStyle = '#1c1c1e';
+    ctx.fillStyle = dark ? '#1F2937' : '#FFFFFF';
     ctx.fill();
 
     // Senter tekst
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 20px -apple-system, sans-serif';
+    ctx.fillStyle = dark ? '#F9FAFB' : '#111827';
+    ctx.font = 'bold 20px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(`${Math.round(totalKcal)}`, sentrum.x, sentrum.y - 8);
-    ctx.font = '11px -apple-system, sans-serif';
-    ctx.fillStyle = '#86868b';
+    ctx.font = '11px Inter, sans-serif';
+    ctx.fillStyle = dark ? '#D1D5DB' : '#6B7280';
     ctx.fillText('kcal', sentrum.x, sentrum.y + 12);
 }

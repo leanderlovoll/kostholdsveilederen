@@ -12,6 +12,8 @@ const state = {
 const BASE_VEKT = 75;
 
 function init() {
+    initTema();
+
     const data = hentLagretData();
 
     if (data.profil.profilSatt) {
@@ -25,6 +27,7 @@ function init() {
     initProfil();
     initProgresjon();
     initUkesplan();
+    initMealprep();
     initHjemVisning();
 
     if (!data.profil.profilSatt) {
@@ -32,6 +35,30 @@ function init() {
     }
 
     oppdaterKaloriBanner();
+}
+
+// Tema (lys/mørk)
+function initTema() {
+    const lagret = localStorage.getItem('middagsgenerator_tema');
+    if (lagret === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    document.getElementById('tema-toggle').addEventListener('click', byttTema);
+}
+
+function byttTema() {
+    const erMork = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (erMork) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('middagsgenerator_tema', 'light');
+    } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('middagsgenerator_tema', 'dark');
+    }
+    // Oppdater canvas-grafer med nye farger
+    if (document.getElementById('visning-progresjon').classList.contains('aktiv')) {
+        oppdaterProgresjonVisning();
+    }
 }
 
 // Tab-navigasjon
@@ -150,16 +177,22 @@ function visMaaltid(rett) {
         ? `<span class="variasjons-badge ${variasjonsInfo.klasse}">${variasjonsInfo.tekst}</span>`
         : '';
 
+    const bildeUrl = rett.bilde || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&h=600&fit=crop';
+
     container.innerHTML = `
         <div class="middag-kort vis-animasjon">
-            ${lagBildeHTML(rett)}
+            <div class="middag-toppseksjon">
+                <img src="${bildeUrl}" alt="${rett.navn}" class="middag-bilde-kompakt" loading="lazy"
+                     onerror="this.style.display='none'">
+                <div class="middag-toppseksjon-info">
+                    ${variasjonsHTML}
+                    <span class="maaltid-type-label">${typeInfo.label}</span>
+                    <h2 class="middag-navn">${rett.navn}</h2>
+                    <p class="middag-beskrivelse">${rett.beskrivelse}</p>
+                    <span class="tilberedningstid">${rett.tilberedningstid}</span>
+                </div>
+            </div>
             <div class="middag-innhold">
-                ${variasjonsHTML}
-                <span class="maaltid-type-label">${typeInfo.ikon} ${typeInfo.label}</span>
-                <h2 class="middag-navn">${rett.navn}</h2>
-                <p class="middag-beskrivelse">${rett.beskrivelse}</p>
-                <span class="tilberedningstid">⏱ ${rett.tilberedningstid}</span>
-
                 ${lagNaeringsinnholdHTML(rett.naeringsinnhold, faktor)}
 
                 <div class="seksjon-header">
@@ -176,19 +209,6 @@ function visMaaltid(rett) {
                     Spist denne
                 </button>
             </div>
-        </div>
-    `;
-}
-
-function lagBildeHTML(rett) {
-    const bildeUrl = rett.bilde || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&h=600&fit=crop';
-    return `
-        <div class="middag-bilde-container">
-            <img src="${bildeUrl}"
-                 alt="${rett.navn}"
-                 class="middag-bilde"
-                 loading="lazy"
-                 onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&h=600&fit=crop'">
         </div>
     `;
 }

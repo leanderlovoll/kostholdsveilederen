@@ -116,9 +116,9 @@ function oppdaterMakroVisning() {
     tegnMakroGraf('makro-graf', totalt.protein, totalt.karbohydrater, totalt.fett);
 }
 
-function hentMaaltidsIkon(maaltidsType) {
+function hentMaaltidsLabel(maaltidsType) {
     const type = MAALTIDS_TYPER.find(t => t.id === maaltidsType);
-    return type ? type.ikon : '🍽️';
+    return type ? type.label : 'Middag';
 }
 
 function visMaaltidsTidslinje() {
@@ -161,7 +161,7 @@ function visMaaltidsTidslinje() {
                 <div class="tidslinje-maaltider">
                     ${dagsMaaltider.map(m => `
                         <div class="tidslinje-maaltid">
-                            <span class="maaltid-type-ikon">${hentMaaltidsIkon(m.maaltidsType)}</span>
+                            <span class="maaltid-type-label-tidslinje">${hentMaaltidsLabel(m.maaltidsType)}</span>
                             <span class="maaltid-navn">${m.rettNavn}</span>
                             <span class="maaltid-kalorier">${m.kalorier} kcal</span>
                         </div>

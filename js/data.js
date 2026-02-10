@@ -2341,9 +2341,9 @@ const dinners = {
 const MAALTIDS_FORDELING = { frokost: 0.25, lunsj: 0.35, middag: 0.40 };
 
 const MAALTIDS_TYPER = [
-    { id: 'frokost', label: 'Frokost', ikon: '🥣' },
-    { id: 'lunsj', label: 'Lunsj', ikon: '🥗' },
-    { id: 'middag', label: 'Middag', ikon: '🍽️' }
+    { id: 'frokost', label: 'Frokost' },
+    { id: 'lunsj', label: 'Lunsj' },
+    { id: 'middag', label: 'Middag' }
 ];
 
 // ==========================================
